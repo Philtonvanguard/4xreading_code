@@ -7,7 +7,6 @@
   --gold: #e2b94c;
   --jade: #6cc28e;
   --red: #d4604f;
-  --blue: #6f9fd4;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -146,7 +145,6 @@ select.footbtn option { background: #2e2316; color: var(--ink); }
 .t-gold  { color: var(--gold); }
 .t-jade  { color: var(--jade); }
 .t-red   { color: var(--red); }
-.t-blue  { color: var(--blue); }
 .t-dim   { color: var(--dim); }
 
 .hidden { display: none !important; }

@@ -32,7 +32,6 @@ let travelTimer = 0;
 const DAY_MS = 1400;   // real ms per in-game travel day
 let lastTime = 0;
 let hiRes = false;     // true while the canvas is in 3x map mode
-let currentEvent = null;
 let dialogue = null;   // { phil, nodeIndex, phase: "ask"|"reply", reply }
 
 // --- acts ------------------------------------------------------
@@ -940,7 +939,6 @@ function triggerEvent() {
   let roll = Math.random() * total;
   let ev = pool[0];
   for (const e of pool) { roll -= e.weight; if (roll <= 0) { ev = e; break; } }
-  currentEvent = ev;
   mode = "EVENT";
   sfx.danger();
   setSpeaker("⚠ " + ev.title.toUpperCase());
@@ -954,7 +952,7 @@ function triggerEvent() {
       journal(ev.title + " · " + ch.label);
       setText(ch.result);
       clearChoices();
-      addChoice("⟶  Continue on", () => { currentEvent = null; startTravel(); });
+      addChoice("⟶  Continue on", startTravel);
     });
   });
 }

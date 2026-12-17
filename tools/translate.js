@@ -13,7 +13,7 @@
 const fs = require("fs"), path = require("path"), http = require("http"), os = require("os");
 const { spawn } = require("child_process");
 const H = require("../test/harness.js");
-const { g, els, buttons } = H;
+const { g, buttons } = H;
 
 const CHROME = process.env.CHROME_PATH || "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 const ALL = ["es", "ar", "he", "fr", "de", "pt", "it", "ru", "zh", "ja", "ko", "hi", "tr", "pl", "nl", "bn", "id", "vi"];
